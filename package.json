@@ -1,0 +1,37 @@
+{
+  "name": "@dialfar/cli",
+  "version": "0.1.1",
+  "description": "Command-line client for the Dialfar API: one command per endpoint, plus MCP setup.",
+  "license": "MIT",
+  "homepage": "https://docs.dialfar.com/cli",
+  "repository": { "type": "git", "url": "git+https://github.com/Dialfar/cli.git" },
+  "bugs": { "url": "https://github.com/Dialfar/cli/issues" },
+  "keywords": ["dialfar", "international calls", "phone numbers", "cli", "mcp"],
+  "type": "module",
+  "bin": {
+    "dialfar": "dist/index.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-operations.mjs",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "commander": "^15.0.0"
+  },
+  "devDependencies": {
+    "@dialfar/sdk": "^0.1.0",
+    "@types/node": "^22.20.5",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}
